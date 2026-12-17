@@ -2,11 +2,12 @@
 <style>html,body{margin:0;height:100%;overflow:hidden;font:15px/1.4 "Segoe UI",system-ui,sans-serif;background:#cfe0ea;color:#2b2118}canvas{position:fixed;inset:0;touch-action:none;display:block}
 .p{position:fixed;background:#fffdf7ee;border:1px solid #d9ccb4;border-radius:8px;padding:6px}#t{left:12px;top:12px;padding:8px 14px}#t b{font:600 19px Georgia,serif;display:block}#t span{font-size:13px;color:#6d5d4b}
 #b{left:50%;transform:translateX(-50%);bottom:12px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:max-content;max-width:calc(100vw - 36px)}button,select{font:600 14px "Segoe UI",sans-serif;border:0;border-radius:6px;background:transparent;color:inherit;padding:9px 12px;min-height:40px;cursor:pointer}button[aria-pressed=true]{background:#8c4a2f;color:#fff}select{background:#efe5d2}button:focus-visible,select:focus-visible{outline:2px solid #8c4a2f;outline-offset:2px}
-#e{inset:0;margin:auto;width:280px;height:90px;display:none;text-align:center;padding:18px}#a{right:12px;bottom:76px;display:none;grid-template-columns:repeat(3,48px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}#a button{height:48px;padding:0;font-size:20px;background:#efe4cf;touch-action:none}@media(max-width:600px){#a{bottom:calc(120px + env(safe-area-inset-bottom,0px))}#b{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}#n{display:none;gap:4px;left:50%;transform:translateX(-50%);bottom:76px;width:max-content;max-width:calc(100vw - 24px)}#t{max-width:min(420px,calc(100vw - 54px))}@media(max-width:600px){#n{bottom:calc(120px + env(safe-area-inset-bottom,0px))}}</style></head><body>
-<div id="t" class="p"><b>Casa do Zaguão</b><span id="dica"></span></div>
-<div id="n" class="p" role="group" aria-label="O que mostrar de cima"></div>
-<div id="b" class="p"><button id="bT" aria-pressed="true">Telhado</button><button id="bS" aria-pressed="true">Andar de cima</button><button id="bC" aria-pressed="false">Ver de cima</button><button id="bE" style="display:none">Subir a escada</button><select id="v" aria-label="Ir para"></select></div>
-<div id="a" class="p"><i></i><button data-k="w" aria-label="Andar para a frente">▲</button><i></i><button data-k="a" aria-label="Andar para a esquerda">◀</button><button data-k="s" aria-label="Andar para trás">▼</button><button data-k="d" aria-label="Andar para a direita">▶</button></div>
+#e{inset:0;margin:auto;width:280px;height:90px;display:none;text-align:center;padding:18px}#a{right:12px;bottom:76px;display:none;grid-template-columns:repeat(3,48px);gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}#a button{height:48px;padding:0;font-size:20px;background:#efe4cf;touch-action:none}@media(max-width:600px){#a{bottom:calc(120px + env(safe-area-inset-bottom,0px))}#b{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}#n{left:50%;transform:translateX(-50%);bottom:74px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}.m{display:none;flex-wrap:wrap;gap:4px;justify-content:center}[data-modo=maq] .maq,[data-modo=andar] .andar,[data-modo=pan] .pan,[data-modo=topo] .topo{display:flex}#n select{max-width:220px}#t{max-width:min(420px,calc(100vw - 54px))}#ond{font:600 14px "Segoe UI",sans-serif;color:#8c4a2f;display:block}#ond:empty{display:none}#a{left:22px;right:auto;bottom:150px;width:124px;height:124px;padding:0;border-radius:50%;background:#fffdf799;touch-action:none}body:not(.toque) #a,body:not([data-modo=andar]) #a{display:none!important}.toque[data-modo=andar] #a{display:block}#a i{position:absolute;inset:36px;border-radius:50%;background:#8c4a2f;pointer-events:none}#bP{left:50%;transform:translateX(-50%);bottom:142px;padding:10px 18px;background:#8c4a2f;color:#fff;border-color:#8c4a2f;font-size:16px}#bP kbd{font:inherit;background:#fff;color:#8c4a2f;border-radius:4px;padding:1px 8px;margin-right:9px}.toque #bP{left:auto;right:18px;transform:none;bottom:180px;min-height:56px}.toque #bP kbd{display:none}#mira{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0007;display:none;pointer-events:none}body:not([data-modo]) #n{display:none}.preso #mira{display:block}.preso #b,.preso #n{display:none}.preso #bP{bottom:60px}.limpo .p,.limpo #mira{display:none!important}@media(max-width:600px){#b{flex-wrap:nowrap}#b button{padding:9px 10px}#n{bottom:calc(74px + env(safe-area-inset-bottom,0px))}#n button,#n select{padding:9px 8px}#n select{max-width:190px}#n #v{max-width:104px}#a{bottom:calc(184px + env(safe-area-inset-bottom,0px))}.toque #bP{bottom:calc(215px + env(safe-area-inset-bottom,0px))}}@media(max-height:480px){#n{bottom:8px;left:auto;right:8px;transform:none;max-width:54vw}#b{left:8px;transform:none;bottom:8px;max-width:42vw;flex-wrap:nowrap}#b button{padding:9px 7px}#t span{display:none}#a{bottom:70px}.toque #bP{bottom:110px}}</style></head><body>
+<div id="t" class="p"><b>Casa do Zaguão</b><em id="ond" aria-live="polite"></em><span id="dica"></span></div>
+<div id="n" class="p"><span class="m maq"><button id="bT" aria-pressed="true">Telhado</button><button id="bS" aria-pressed="true">Andar de cima</button></span><span class="m andar"><button id="bV">Ver o boneco</button><button id="bE">Subir a escada</button><select id="v" aria-label="Ir para"></select></span><span class="m pan"><button id="pA" aria-label="Lugar anterior">◀</button><select id="vp" aria-label="Lugar da visão panorâmica"></select><button id="pD" aria-label="Próximo lugar">▶</button><button id="bG">Parar de girar</button><button id="bD">Andar daqui</button></span><span class="m topo" id="mT" role="group" aria-label="O que mostrar de cima"></span></div>
+<div id="b" class="p" role="group" aria-label="Modo"><button id="bM">Maquete</button><button id="bA">Andar</button><button id="bN">Panorâmica</button><button id="bC">De cima</button></div>
+<button id="bP" class="p" style="display:none"><kbd>E</kbd><span id="pT"></span></button><div id="mira"></div>
+<div id="a" class="p" aria-label="Direcional para andar"><i></i></div>
 <div id="e" class="p">O 3D precisa de internet para carregar. Conecte e abra de novo.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -40,7 +41,7 @@ const G={base:new THREE.Group(),sup:new THREE.Group(),teto:new THREE.Group(),tet
 const B={};function buf(g,m){const k=g+'|'+m;return B[k]||(B[k]={p:[],n:[],u:[]})}
 function quad(g,m,a,b,c,d,n,uv){const t=buf(g,m),e=ES[m]||1,v=[a,b,c,d];for(const i of[0,1,2,0,2,3]){t.p.push(...v[i]);t.n.push(...n);t.u.push(uv[i][0]*e,uv[i][1]*e)}}
 // caixa em metros: x, y (para os fundos), z (altura)
-const FOL=[],LUMI=[],CH=[],CHEIO={parede:1,pisoped:1,ladrilho:1,tabua:1,ceramica:1,muro:1,tijolo:1},ROOF=[],ARC=[];
+const PORT=[],LUMI=[],CH=[],CHEIO={parede:1,pisoped:1,ladrilho:1,tabua:1,ceramica:1,muro:1,tijolo:1},ROOF=[],ARC=[];
 function cx(g,m,x0,y0,z0,x1,y1,z1){if(CHEIO[m])CH.push([x0,y0,z0,x1,y1,z1]);if(x1-x0<1e-4||y1-y0<1e-4||z1-z0<1e-4)return;const X=x0,W=x1,Z=-y0,Q=-y1;
 quad(g,m,[X,z0,Z],[W,z0,Z],[W,z1,Z],[X,z1,Z],[0,0,1],[[x0,z0],[x1,z0],[x1,z1],[x0,z1]]);
 quad(g,m,[W,z0,Q],[X,z0,Q],[X,z1,Q],[W,z1,Q],[0,0,-1],[[x1,z0],[x0,z0],[x0,z1],[x1,z1]]);
@@ -66,18 +67,23 @@ if(t=='j'&&e>.17&&ps<1.35){const a0=Math.max(0,...vs.filter(v=>v[0]<i).map(v=>v[
 if(t=='g'){for(let a=i;a<i+l-.01;a+=.13)bx('tijolo',a,a+.03,z0,z1);for(let z=z0;z<z1;z+=.13)bx('tijolo',i,i+l,z,z+.03);continue}
 if(t=='m'){for(let a=i;a<i+l-.01;a+=.1)bx('madeira',a,a+.03,z0,z1,-.03,0);for(let z=z0;z<z1;z+=.1)bx('madeira',i,i+l,z,z+.03,0,.03);continue}
 bx('madeira',i,i+f,z0,z1,-.05,.05);bx('madeira',i+l-f,i+l,z0,z1,-.05,.05);bx('madeira',i,i+l,z1-f,z1,-.05,.05);
-if(t=='p'){const w2=l-2*f,ini=i-w2>.12?i-w2+f:i+l-f,d=e/2+.035;bx('porta',ini,ini+w2,b+.01,z1-f,d,d+.04);for(const[u,v]of[[.12,.95],[1.1,1.95]])bx('madeira',ini+.12,ini+w2-.12,b+u,b+v,d+.04,d+.052);bx('moldura',ini+w2-.12,ini+w2-.06,b+1,b+1.04,d+.04,d+.09);continue}
-if(t=='v'){folhas(g,h,x0,y0,i+f,i+l-f,b,z1-f);continue}if(ps>0)bx('madeira',i,i+l,z0,z0+f,-.05,.05);const al=z0;
+if(t=='p'){portaM(g,h,x0,y0,i+f,i+l-f,b,z1-f,e);continue}
+if(t=='v'){folhas(g,h,x0,y0,i+f,i+l-f,b,z1-f,e);continue}if(ps>0)bx('madeira',i,i+l,z0,z0+f,-.05,.05);const al=z0;
 const n=Math.max(2,Math.round(l/.42)),nz=Math.max(2,Math.round((z1-al)/.42));
 for(let k=1;k<n;k++){const s=k%2?.015:.03;bx('madeira',i+l*k/n-s,i+l*k/n+s,al,z1,-.02,.02)}
 for(let k=1;k<nz;k++)bx('madeira',i,i+l,al+(z1-al)*k/nz-.013,al+(z1-al)*k/nz+.013,-.02,.02);
 bx('vidro',i+f,i+l-f,al,z1-f,-.005,.005)}
 cheio(p,fim,pe,top)}
-// portas de vidro em folhas que giram
-function folhas(g,h,x0,y0,a,c,b,z1){const n=c-a>1.15?2:1,w=(c-a)/n;for(let k=0;k<n;k++){const p=k?c:a,u0=a+w*k+.003,u1=a+w*(k+1)-.003,id='folha'+FOL.length,o=new THREE.Group(),d=new THREE.Group(),P=h?[x0+p,y0]:[x0,y0+p];o.position.set(P[0],0,-P[1]);d.position.set(-P[0],0,P[1]);o.add(d);G[g].add(o);G[id]=d;
+// portas que giram: a (0 a 1) e quanto esta aberta, q e para onde vai
+function vao(h,x0,y0,a,c,b,e){const q={h,x0:h?x0+a:x0,y0:h?y0:y0+a,x1:h?x0+c:x0,y1:h?y0:y0+c,z:b,e:e/2+.16,F:[],a:0,q:0};q.x=(q.x0+q.x1)/2;q.y=(q.y0+q.y1)/2;PORT.push(q);return q}
+let nF=0;function eixo(g,X,Y){const id='folha'+nF++,o=new THREE.Group(),d=new THREE.Group();o.position.set(X,0,-Y);d.position.set(-X,0,Y);o.add(d);G[g].add(o);G[id]=d;return[id,o]}
+function portaM(g,h,x0,y0,a,c,b,z1,e){const P=vao(h,x0,y0,a,c,b,e),[id,o]=eixo(g,P.x0,P.y0),u0=a+.004,u1=c-.004,q=(m,s,e,z,y,t,d=-t)=>h?cx(id,m,x0+s,y0+d,z,x0+e,y0+t,y):cx(id,m,x0+d,y0+s,z,x0+t,y0+e,y);P.F.push({o,s:h?1:-1});q('porta',u0,u1,b+.01,z1-.004,.019);
+for(const[v,w]of[[.12,.95],[1.1,1.95]])for(const s of[-1,1]){const A=u0+.1,B=u1-.1;for(const[k,l,m,n]of[[A,B,v,v+.03],[A,B,w-.03,w],[A,A+.03,v,w],[B-.03,B,v,w]])q('madeira',k,l,b+m,b+n,s>0?.027:-.019,s>0?.019:-.027)}
+for(const s of[-1,1]){q('inox',u1-.1,u1-.04,b+.98,b+1.14,s>0?.024:-.019,s>0?.019:-.024);q('inox',u1-.19,u1-.06,b+1.05,b+1.072,s>0?.075:-.055,s>0?.055:-.075);q('inox',u1-.08,u1-.06,b+1.05,b+1.072,s>0?.06:-.02,s>0?.02:-.06)}}
+function folhas(g,h,x0,y0,a,c,b,z1,e){const P_=vao(h,x0,y0,a,c,b,e);const n=c-a>1.15?2:1,w=(c-a)/n;for(let k=0;k<n;k++){const p=k?c:a,u0=a+w*k+.003,u1=a+w*(k+1)-.003,P=h?[x0+p,y0]:[x0,y0+p],[id,o]=eixo(g,...P);
 const q=(m,s,e,z,y,t)=>h?cx(id,m,x0+s,y0-t,z,x0+e,y0+t,y):cx(id,m,x0-t,y0+s,z,x0+t,y0+e,y),m=.075;q('madeira',u0,u0+m,b+.01,z1,.025);q('madeira',u1-m,u1,b+.01,z1,.025);q('madeira',u0+m,u1-m,z1-m,z1,.025);q('madeira',u0+m,u1-m,b+.01,b+.12,.025);q('madeira',u0+m,u1-m,b+.5,b+.6,.025);q('porta',u0+m,u1-m,b+.12,b+.5,.015);
 const A=u0+m,B=u1-m,z0=b+.6,Z=z1-m,nx=Math.max(1,Math.round((B-A)/.4)),nz=4;for(let i=1;i<nx;i++)q('madeira',A+(B-A)*i/nx-.012,A+(B-A)*i/nx+.012,z0,Z,.018);for(let i=1;i<nz;i++)q('madeira',A,B,z0+(Z-z0)*i/nz-.012,z0+(Z-z0)*i/nz+.012,.018);q('vidro',A,B,z0,Z,.004);const mz=k?u0+.03:u1-.045;q('moldura',mz,mz+.015,b+.95,b+1.1,.06);
-FOL.push({o,x:h?x0+(a+c)/2:x0,y:h?y0:y0+(a+c)/2,z:b,s:k?-1:1,a:0})}}
+P_.F.push({o,s:k?-1:1})}}
 function arco(g,x,y,h,l,e,b,z1,top,ped){const r=l/2,ry=Math.min(r,1.75),zs=z1-ry;ARC.push([x,y,h,l,e,r,ry,zs,top]);
 const mk=(sh,esp,m)=>{const ms=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:esp,bevelEnabled:false,curveSegments:20}),mat(m));ms.castShadow=ms.receiveShadow=true;if(h)ms.position.set(x,0,-y-esp/2);else{ms.rotation.y=Math.PI/2;ms.position.set(x-esp/2,0,-y)}G[g].add(ms)};
 const s=new THREE.Shape();s.moveTo(0,zs);s.absellipse(r,zs,r,ry,Math.PI,0,true);s.lineTo(l,top);s.lineTo(0,top);s.closePath();mk(s,e*.99,'parede');
@@ -288,16 +294,13 @@ for(const k in B){const[g,m]=k.split('|'),q=B[k],o=new THREE.BufferGeometry();o.
 // ---- câmera
 const cam=new THREE.PerspectiveCamera(50,1,.05,300),O={t:new THREE.Vector3(),r:38,a:0,e:.6,andar:false,yaw:0,pit:0,p:new THREE.Vector3()};
 const VI={frente:['Frente da casa',1,[6.6,-10.9,.25],[8.6,0,2.9]],aerea:['Vista aérea',0,[12,1,-9.5],40,.85,.6],garagem:['Pergolado do carro',1,[19.2,-8.6,0],[21.9,2,1.6]],cima:['De cima, em U',0,[12.4,0,-8.5],50,0,1.5],zaguao:['Chegada ao zaguão',1,[11.5,-7,0],[10.4,2,2.6]],patio:['Jardim e piscina',1,[23.6,16.5,0],[11,12,2.4]],varanda:['Varanda',1,[7.8,7.6,H],[8,19,1.5]],sala:['Sala e jardim de inverno',1,[6.5,.5,H],[2.6,5.2,1.6]],inverno:['Jardim de inverno, do alto',1,[3.9,10.7,H2],[3.8,6,3.2]],copa:['Copa e cozinha',1,[3.2,9.9,H],[3.3,16.5,1.25]],cozinha:['Cozinha',1,[5.7,16.9,H+AL],[1.6,20,1.5]],estar:['Estar do jardim',1,[.6,9.9,H],[6.5,11.8,1.5]],gourmet:['Gourmet',1,[11.7,18.9,H],[8.6,25,1.5]],visita:['Quarto de visita',1,[13.4,4.6,H],[15.2,1,1.0]],comp:['Computadores',1,[7.0,12.95,H2],[8.1,5,H2+1.1]],casal:['Quarto do casal',1,[8.6,13.5,H2],[3.6,16.6,H2+.8]],banho:['Banheiro da suíte',1,[4.2,18.2,H2],[7.9,19.6,H2+.7]],sacada:['Da sacada',1,[10,15.2,H2],[18,12,0]],suspenso:['Jardim suspenso',1,[7.8,4.3,LOW],[11.8,-1,4.2]]};
-const $=i=>document.getElementById(i),sel=$('v');for(const k in VI)sel.add(new Option(VI[k][0],k));
-function vai(k){const v=VI[k];if(k=='cima')return topo(true);if(O.topo)topo(false);sel.value=k;O.auto=null;O.andar=!!v[1];O.z=v[1]?v[2][2]:0;if(!O.andar){O.t.set(...v[2]);O.r=v[3];O.a=v[4];O.e=v[5]}else{const p=v[2],q=v[3],dx=q[0]-p[0],dz=p[1]-q[1];O.p.set(p[0],p[2]+1.6,-p[1]);O.yaw=Math.atan2(-dx,-dz);O.pit=Math.atan2(q[2]-p[2]-1.6,Math.hypot(dx,dz))}tela()}
+const $=i=>document.getElementById(i),sel=$('v');sel.add(new Option('Ir para…',''));for(const k in VI)if(VI[k][1])sel.add(new Option(VI[k][0],k));
+function vai(k){const v=VI[k];if(k=='cima')return topo(true);if(O.topo||v[1]&&!(T&&U))topo(false);O.pan=false;O.vf=O.vl=O.h=O.vh=0;sel.value='';O.auto=null;O.andar=!!v[1];O.z=v[1]?v[2][2]:0;if(!O.andar){O.t.set(...v[2]);O.r=v[3];O.a=v[4];O.e=v[5]}else{const p=v[2],q=v[3],dx=q[0]-p[0],dz=p[1]-q[1];O.p.set(p[0],p[2]+1.6,-p[1]);O.yaw=Math.atan2(-dx,-dz);O.pit=Math.atan2(q[2]-p[2]-1.6,Math.hypot(dx,dz))}O.rumo=O.yaw;if(O.andar&&O.dc)anda(1.9,0);tela()}
 sel.onchange=()=>{vai(sel.value);sel.blur()};let T=true,U=true;const upd=()=>{G.teto.visible=T;G.sup.visible=U;G.teto2.visible=T&&U;R.shadowMap.needsUpdate=true};
 for(const[b,f]of[['bT',l=>T=l],['bS',l=>U=l]])$(b).onclick=()=>{const l=$(b).getAttribute('aria-pressed')!='true';$(b).setAttribute('aria-pressed',l);f(l);upd()};
 const pt=new Map(),el=R.domElement;let dist=0,mov=0,ini=0;const zoom=f=>O.r=Math.min(80,Math.max(6,O.r*f));
-el.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);dist=0;mov=pt.size==1?0:99;ini=e.timeStamp};el.onpointerup=el.onpointercancel=e=>{if(e.type=='pointerup'&&O.topo&&mov<8&&e.timeStamp-ini<500)entra(e.clientX,e.clientY);pt.delete(e.pointerId);dist=0};
-el.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];mov+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size==2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dist)O.andar?anda((d-dist)*.05,0):zoom(dist/d);dist=d;return}if(O.topo){const k=2*O.r*Math.tan(cam.fov*Math.PI/360)/innerHeight;O.t.x=Math.max(-2,Math.min(27,O.t.x-dx*k));O.t.z=Math.max(-28,Math.min(11,O.t.z-dy*k))}else if(O.andar){O.yaw+=dx*.005;O.pit=Math.max(-1.2,Math.min(1.2,O.pit+dy*.005))}else{O.a-=dx*.006;O.e=Math.max(.06,Math.min(1.5,O.e+dy*.005))}};
-el.onwheel=e=>{e.preventDefault();O.andar?anda(-e.deltaY*.009,0):zoom(Math.exp(e.deltaY*.001))};
-const K={};onkeydown=e=>{if(document.activeElement==sel)return;K[e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow'))e.preventDefault()};onkeyup=e=>K[e.key.toLowerCase()]=0;onblur=()=>{for(const k in K)K[k]=0};
-for(const b of document.querySelectorAll('#a button')){const k=b.dataset.k;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);K[k]=1};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>K[k]=0;b.oncontextmenu=e=>e.preventDefault()}
+
+
 // ---- passeio: piso, paredes, escada e vista de cima (entra no lugar de anda())
 const ES_=D.PP/20,SUP=[],RET=[];
 const pl=(x0,y0,x1,y1,z,f)=>SUP.push([x0,y0,x1,y1,z,f]);
@@ -317,21 +320,63 @@ for(const q of[[3.1,14.9,3.28,16.2],[3.28,15.6,6.4,16.2],[5.85,13.32,6.4,15.6]])
 ob(...D.PISC,-1,1,.12);{const[a,b,r,s]=D.LAGO;ob(a-r,b-s,a+r,b+s,-1,1)}ob(7,-.2,13.1,.75,2,9,.1);ob(12.35,.7,13.1,5,2,9,.1);ob(9.2,3.9,10.8,4.4,2,9,.12);ob(9.6,2.5,10.5,3.3,2,9,.12);ob(21.2,.6,22.9,4.9,-1,2,.15);ob(1.3,9.1,2.6,9.5,2,9);
 // altura do piso para quem está em z; null quando não dá para passar
 function piso(x,y,z){let f=x>T0+.3&&x<T1-.3&&y>F0+.4&&y<F1-.3?0:-9;const c=SUP.filter(s=>x>=s[0]&&x<=s[2]&&y>=s[1]&&y<=s[3]&&(!s[5]||s[5](x,y))).map(s=>s[4]);for(const s of c)if(s<=z+.42&&s>f)f=s;if(f<z-.55)return null;for(const s of c)if(s>f+.42&&s<f+1.7)return null;return f}
-const bate=(x,y,z)=>RET.some(r=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]&&z>=r[4]&&z<r[5]);
+const naPorta=(q,x,y,m)=>x>q.x0-(q.h?m:q.e)&&x<q.x1+(q.h?m:q.e)&&y>q.y0-(q.h?q.e:m)&&y<q.y1+(q.h?q.e:m);
+const bate=(x,y,z)=>RET.some(r=>x>r[0]&&x<r[2]&&y>r[1]&&y<r[3]&&z>=r[4]&&z<r[5])||PORT.some(q=>q.a<.7&&Math.abs(z-q.z)<.8&&naPorta(q,x,y,.1));
 function livre(x,y,z,pre){const f=piso(x,y,z);if(f==null)return null;if(!pre&&bate(x,y,z))return null;if(z>2.2)for(const[a,b]of[[.2,0],[-.2,0],[0,.2],[0,-.2]])if(piso(x+a,y+b,f)==null&&!bate(x+a,y+b,f))return null;return f}
-function passo(dx,dy){const x=O.p.x,y=-O.p.z,pre=bate(x,y,O.z);for(const[a,b]of[[dx,dy],[dx,0],[0,dy]]){if(!a&&!b)continue;const f=livre(x+a,y+b,O.z,pre);if(f!=null){O.p.x=x+a;O.p.z=-(y+b);O.z=f;return}}}
+function passo(dx,dy){const x=O.p.x,y=-O.p.z,pre=bate(x,y,O.z);for(const[a,b]of[[dx,dy],[dx,0],[0,dy]]){if(!a&&!b)continue;const f=livre(x+a,y+b,O.z,pre);if(f!=null){O.p.x=x+a;O.p.z=-(y+b);O.z=f;return}
+for(const q of PORT)if(!q.q&&Math.abs(O.z-q.z)<.8&&naPorta(q,x+a,y+b,-.05))q.q=1}}
 function anda(f,l){const dx=-Math.sin(O.yaw)*f+Math.cos(O.yaw)*l,dy=Math.cos(O.yaw)*f+Math.sin(O.yaw)*l,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.07));for(let i=0;i<n;i++)passo(dx/n,dy/n);O.auto=null}
+// distância livre numa reta, de 0 a 1 (paredes, pisos e portas fechadas), com folga m
+const SOL=CH.filter(b=>b[3]-b[0]>.25||b[4]-b[1]>.25||b[5]-b[2]>.4);
+function corte(b,p,d,m){let a=0,c=1;for(let i=0;i<3;i++){const lo=b[i]-m,hi=b[i+3]+m;if(Math.abs(d[i])<1e-6){if(p[i]<lo||p[i]>hi)return 9;continue}let u=(lo-p[i])/d[i],v=(hi-p[i])/d[i];if(u>v)[u,v]=[v,u];a=Math.max(a,u);c=Math.min(c,v);if(a>c)return 9}return a}
+const caixaP=(q,m=.03)=>[q.x0-(q.h?0:m),q.y0-(q.h?m:0),q.z,q.x1+(q.h?0:m),q.y1+(q.h?m:0),q.z+2.25];
+function raio(p,d,m,portas){let t=1;for(const b of SOL){const k=corte(b,p,d,m);if(k>1e-6&&k<t)t=k}if(portas)for(const q of PORT)if(q.a<.5){const k=corte(caixaP(q),p,d,m);if(k>1e-6&&k<t)t=k}return t}
 // subir e descer a escada com um toque
 const CAMI=[[1.9,10.4],[1.9,9.2],[1.9,5.95],[.65,5.95],[.65,9.3],[.75,10.2]];
 const naEsc=()=>O.p.x<2.6&&-O.p.z>5&&-O.p.z<9.5,emCima=()=>O.z>2.2;
 $('bE').onclick=()=>{const s=emCima(),c=s?[...CAMI].reverse():[...CAMI];O.p.x=c[0][0];O.p.z=-c[0][1];O.z=s?H2:H;O.p.y=O.z+1.6;O.yaw=Math.PI;O.pit=s?-.25:.1;O.auto=c.slice(1)};
-function quadroAnda(dt){const f=(K.w||K.arrowup||0)-(K.s||K.arrowdown||0),l=(K.d||K.arrowright||0)-(K.a||K.arrowleft||0);
-const esc=naEsc()&&O.z>H+.1&&O.z<H2-.02,v=(K.shift?10:6)*(esc?.55:1);
-if(f||l){const n=Math.hypot(f,l);anda(f/n*v*dt,l/n*v*dt)}
+// ---- boneco: 1,72 m, de frente para -z
+const BO=new THREE.Group(),PE={};S.add(BO);BO.visible=false;
+{const M=c=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.85});m.color.convertSRGBToLinear();return m},pele=M('#c58f6b'),cam_=M('#2f6f78'),cal=M('#4a4f5c'),sap=M('#5b3a26'),cab=M('#2e2019'),bra=M('#f4efe4');
+const me=(p,g,m,x,y,z,a=1,b=1,c=1)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(a,b,c);p.add(o);return o},es=(r)=>new THREE.SphereGeometry(r,18,14),ci=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,16);
+const junta=(p,x,y)=>{const g=new THREE.Group();g.position.set(x,y,0);p.add(g);return g};
+for(const s of[-1,1]){const c=junta(BO,s*.095,.88),j=junta(c,0,-.41);me(c,ci(.088,.066,.41),cal,0,-.205,0);me(c,es(.088),cal,0,0,0);me(j,es(.066),cal,0,0,0);me(j,ci(.064,.05,.38),cal,0,-.19,0);me(j,es(.06),sap,0,-.425,-.045,.85,.72,1.9);PE['c'+s]=c;PE['j'+s]=j;
+const o=junta(BO,s*.196,1.375),k=junta(o,0,-.27);o.rotation.z=s*.1;me(o,es(.057),cam_,0,0,0);me(o,ci(.056,.048,.27),cam_,0,-.135,0);me(k,es(.044),pele,0,0,0);me(k,ci(.042,.034,.24),pele,0,-.12,0);me(k,es(.045),pele,0,-.27,0,.75,1.15,1);PE['o'+s]=o;PE['k'+s]=k}
+me(BO,ci(.185,.15,.46),cam_,0,1.19,0,1,1,.66);me(BO,es(.185),cam_,0,1.4,0,1,.36,.66);me(BO,ci(.152,.16,.12),cal,0,.92,0,1,1,.7);me(BO,ci(.05,.056,.1),pele,0,1.475,0);
+const cb=PE.cb=junta(BO,0,1.5);me(cb,es(.104),pele,0,.11,0,.92,1.16,1);me(cb,new THREE.SphereGeometry(.113,20,12,0,7,0,1.35),cab,0,.125,.008,.97,1.12,1.04);me(cb,es(.111),cab,0,.118,.026,.965,1.06,.9);me(cb,es(.017),pele,0,.1,-.103,.8,1.2,1);
+for(const s of[-1,1]){me(cb,es(.017),bra,s*.037,.13,-.09,1.1,.8,.6);me(cb,es(.0095),cab,s*.037,.13,-.099);me(cb,es(.02),pele,s*.096,.11,0,.5,1.2,.9)}
+// sombra redonda no chão
+const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,4,32,32,31);q.addColorStop(0,'rgba(20,12,5,.55)');q.addColorStop(1,'rgba(20,12,5,0)');g.fillStyle=q;g.fillRect(0,0,64,64);PE.so=new THREE.Mesh(new THREE.PlaneGeometry(.95,.95),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));PE.so.rotation.x=-Math.PI/2;S.add(PE.so);PE.so.visible=false}
+O.dc=0;O.d3=0;O.rumo=0;O.fase=0;O.vf=O.vl=0;O.h=O.vh=0;O.zf=75;
+function boneco(dt,dx,dz){const d=Math.hypot(dx,dz),v=d/Math.max(dt,.001);PE.v=(PE.v||0)+(Math.min(v,10)-(PE.v||0))*Math.min(1,dt*10);
+if(d>.002){let e=Math.atan2(-dx,-dz)-O.rumo;e=Math.atan2(Math.sin(e),Math.cos(e));O.rumo+=e*Math.min(1,dt*12)}
+O.fase+=d*(PE.v>4?2.1:3.4);const k=Math.min(1,PE.v/4.5),co=Math.max(0,(PE.v-4)/6),a=k*(.55+.35*co),s=Math.sin(O.fase),ar=O.h>.02;
+for(const q of[-1,1]){PE['c'+q].rotation.x=ar?(q>0?.7:.1):q*s*a;PE['j'+q].rotation.x=ar?-.8:-k*(.12+(.7+.7*co)*Math.max(0,Math.cos(O.fase)*q));PE['o'+q].rotation.x=ar?.6:-q*s*a*.85;PE['k'+q].rotation.x=.12+k*(.25+1.1*co)}
+BO.rotation.set(-.1*co,O.rumo,0,'YXZ');BO.position.set(O.p.x,O.p.y-1.6+O.h+Math.abs(Math.sin(O.fase))*.035*k,O.p.z);PE.so.position.set(O.p.x,O.p.y-1.6+.03,O.p.z);PE.so.material.opacity=1-O.h}
+// ---- teclado, direcional de toque e movimento
+const J=[0,0];
+function quadroAnda(dt){const x0=O.p.x,z0=O.p.z;O.yaw+=((K.arrowleft||0)-(K.arrowright||0))*2.1*dt;
+let f=(K.w||K.arrowup||0)-(K.s||K.arrowdown||0)-J[1],l=(K.d||0)-(K.a||0)+J[0];const n=Math.hypot(f,l);if(n>1){f/=n;l/=n}
+const esc=naEsc()&&O.z>H+.1&&O.z<H2-.02,v=(K.shift?10:6)*(esc?.5:1),r=Math.min(1,dt*(n?14:18));O.vf+=(f*v-O.vf)*r;O.vl+=(l*v-O.vl)*r;if(!n&&Math.hypot(O.vf,O.vl)<.1)O.vf=O.vl=0;
+if(n||(!O.auto&&(O.vf||O.vl)))anda(O.vf*dt,O.vl*dt);
 else if(O.auto){let r=3*dt;while(r>1e-4&&O.auto.length){const[a,b]=O.auto[0],x=O.p.x,y=-O.p.z,d=Math.hypot(a-x,b-y);if(d<.02){O.auto.shift();continue}const q=Math.min(.05,r,d),nx=x+(a-x)/d*q,ny=y+(b-y)/d*q,z=piso(nx,ny,O.z);O.p.x=nx;O.p.z=-ny;if(z!=null)O.z=z;r-=q;if(d>.1){let e=Math.atan2(-(a-x),b-y)-O.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));O.yaw+=e*Math.min(1,q*2.6)}}if(!O.auto.length){O.auto=null;O.pit=0}}
-O.p.y+=(O.z+1.6-O.p.y)*Math.min(1,dt*12);const t=emCima()?'Descer a escada':'Subir a escada';if($('bE').textContent!=t)$('bE').textContent=t}
-// portas de vidro que se abrem quando alguém chega perto
-function portas(dt){for(const q of FOL){const p=O.andar&&Math.hypot(O.p.x-q.x,-O.p.z-q.y)<2.1&&Math.abs(O.z-q.z)<.8?1:0;q.a+=(p-q.a)*Math.min(1,dt*7);q.o.rotation.y=q.s*1.5*q.a;if(Math.abs(p-q.a)>.01)R.shadowMap.needsUpdate=true}}
+if(O.vh||O.h){O.vh-=9.8*dt;O.h+=O.vh*dt;if(O.h<=0)O.h=O.vh=0}
+O.p.y+=(O.z+1.6-O.p.y)*Math.min(1,dt*12);boneco(dt,O.p.x-x0,O.p.z-z0);
+const t=emCima()?'Descer a escada':'Subir a escada';if($('bE').textContent!=t)$('bE').textContent=t;
+O.mira=miraPorta();const w=O.mira?(O.mira.q?'Fechar a porta':'Abrir a porta'):'';if(w!=PE.w){PE.w=w;$('pT').textContent=w;$('bP').style.display=w?'':'none'}
+const c=onde();if(c!=PE.c){PE.c=c;$('ond').textContent=c}}
+function onde(){const x=O.p.x,y=-O.p.z,q=dentro(x,y,emCima()?'S':'T'),e=D.TELH;return q?q[1].trim().replace('|',' ')||(x>6.5?'Hall':'Entrada da cozinha'):x>e[0]&&x<e[2]&&y>e[1]&&y<e[3]?'Pergolado do carro':y<0?'Jardim da frente':x>9&&y<20.5?'Jardim e piscina':'Jardim'}
+// câmera: nos olhos ou atrás do boneco, sem atravessar parede
+function camAnda(dt){cam.rotation.set(O.pit,O.yaw,0,'YXZ');const y=O.p.y+O.h;if(!O.dc){cam.position.set(O.p.x,y,O.p.z);BO.visible=PE.so.visible=false;O.d3=0;return}
+const c=Math.cos(O.pit),p=[O.p.x,-O.p.z,y+.22],d=[Math.sin(O.yaw)*c*O.dc,-Math.cos(O.yaw)*c*O.dc,(-Math.sin(O.pit)+.16)*O.dc],t=raio(p,d,.13,1)*O.dc;O.d3=t<O.d3?t:O.d3+(t-O.d3)*Math.min(1,dt*5);const k=O.d3/O.dc;
+cam.position.set(p[0]+d[0]*k,p[2]+d[2]*k,-(p[1]+d[1]*k));BO.visible=PE.so.visible=O.d3>.9}
+function troca3(){O.dc=O.dc?0:2.9;tela()}
+// ---- portas: abrem com E, com toque ou quando a pessoa empurra
+function miraPorta(){const x=O.p.x,y=-O.p.z,a=-Math.sin(O.yaw),b=Math.cos(O.yaw);let m=null,v=9;for(const q of PORT){if(Math.abs(O.z-q.z)>.8)continue;const u=Math.max(q.x0,Math.min(q.x1,x))-x,w=Math.max(q.y0,Math.min(q.y1,y))-y,d=Math.hypot(u,w);if(d>2.4||q.q&&naPorta(q,x,y,.1))continue;const X=q.x-x,Y=q.y-y,n=Math.hypot(X,Y)||1,c=(X*a+Y*b)/n;if(c<.45)continue;const s=d-c;if(s<v&&raio([x,y,O.z+1.3],[X,Y,0],0)>=.97){v=s;m=q}}return m}
+function mexe(q){if(q&&!(q.q&&naPorta(q,O.p.x,-O.p.z,.1)))q.q=q.q?0:1}
+function portaEm(X,Y,fecha){const v=new THREE.Vector3(X/innerWidth*2-1,1-Y/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(O.d3+3.5),p=[cam.position.x,-cam.position.z,cam.position.y],d=[v.x,-v.z,v.y];let m=null,t=raio(p,d,0)+.02;for(const q of PORT)if(Math.abs(q.z-O.z)<.8&&(fecha||!q.q)){const k=corte(caixaP(q),p,d,.04);if(k<t){t=k;m=q}}return m}
+let tS=0;function portas(dt){let m=0;for(const q of PORT){const e=q.q-q.a;if(!e)continue;m=1;q.a=Math.abs(e)<.004?q.q:q.a+e*Math.min(1,dt*6);for(const f of q.F)f.o.rotation.y=f.s*1.52*q.a}if(m&&(tS=(tS+1)%3)==0||PE.m&&!m)R.shadowMap.needsUpdate=true;PE.m=m}
+$('bP').onclick=()=>mexe(O.mira);$('bV').onclick=troca3;
 // vista de cima
 const NV=[['Telhado',1,1],['Andar de cima',0,1],['Térreo',0,0]],ROT={T:new THREE.Group(),S:new THREE.Group()};S.add(ROT.T,ROT.S);
 {const visto={},br=v=>v.toFixed(v<10?1:0).replace('.',',');for(const[an,n,x0,y0,x1,y1]of[...D.AMB,['T','Piscina',...D.PISC],['T','Pergolado|do carro',...D.TELH]]){const nm=n.trim();if(!nm||visto[an+nm]||an=='S'&&nm.startsWith('Jardim de'))continue;visto[an+nm]=1;const a=(x1-x0)*(y1-y0),li=x1-x0<3.5?nm.replace(' da ',' da|').split('|'):[nm.replace('|',' ')];if(a>12&&!nm.startsWith('Jardim de'))li.push(br(a)+' m²');
@@ -340,17 +385,49 @@ li.forEach((t,k)=>{F(k);g.strokeText(t,c.width/2,32+k*50);g.fillText(t,c.width/2
 // letra dos nomes com tamanho quase fixo na tela (12 a 13 pontos), qualquer que seja a aproximação
 function letras(){const m=2*O.r*Math.tan(cam.fov*Math.PI/360)/innerHeight,e=Math.max(.2,m*(innerWidth<600?10:13));for(const k in ROT)for(const s of ROT[k].children)s.scale.set(s.userData[0]*e,s.userData[1]*e,1)}
 // enquadra o lote inteiro no telhado e só a casa nos andares
-function nivel(i,q){if(q||(O.nv==0)!=(i==0)){const[x,y,w,h]=i?[11.5,10.4,13.8,17]:[12.2,8.6,15.5,21.5],t=Math.tan(cam.fov*Math.PI/360);O.t.set(x,0,-y);O.r=Math.min(80,Math.max(h/t,w/(t*cam.aspect))+5)}O.nv=i;T=!!NV[i][1];U=!!NV[i][2];upd();document.querySelectorAll('#n button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));ROT.T.visible=i==2;ROT.S.visible=i==1}
-NV.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>nivel(i);$('n').append(b)});
-function topo(l,i=0){if(l&&!O.topo)O.volta=sel.value=='cima'?'frente':sel.value;O.topo=l;$('bC').setAttribute('aria-pressed',l);$('n').style.display=l?'flex':'none';$('bT').style.display=$('bS').style.display=l?'none':'';
-if(l){O.andar=false;$('a').style.display=$('bE').style.display='none';O.a=0;O.e=1.5705;nivel(i,1);$('dica').textContent='Arraste para mover. Toque num cômodo para entrar.'}
-else{T=U=true;upd();$('bT').setAttribute('aria-pressed',true);$('bS').setAttribute('aria-pressed',true);ROT.T.visible=ROT.S.visible=false}}
-$('bC').onclick=()=>{if(O.topo)vai(O.volta);else topo(true)};
+function nivel(i,q){if(q||(O.nv==0)!=(i==0)){const[x,y,w,h]=i?[11.5,10.4,13.8,17]:[12.2,8.6,15.5,21.5],t=Math.tan(cam.fov*Math.PI/360);O.t.set(x,0,-y);O.r=Math.min(80,Math.max(h/t,w/(t*cam.aspect))+5)}O.nv=i;T=!!NV[i][1];U=!!NV[i][2];upd();document.querySelectorAll('#mT button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));ROT.T.visible=i==2;ROT.S.visible=i==1}
+NV.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>nivel(i);$('mT').append(b)});
+function topo(l,i=0){O.topo=l;T=U=true;upd();for(const b of['bT','bS'])$(b).setAttribute('aria-pressed',true);ROT.T.visible=ROT.S.visible=false;if(l){O.andar=O.pan=false;O.a=0;O.e=1.5705;tela();nivel(i,1)}}
+$('bC').onclick=()=>topo(true);
 function entra(X,Y){const v=new THREE.Vector3(X/innerWidth*2-1,1-Y/innerHeight*2,.5).unproject(cam).sub(cam.position),em=z=>{const k=(z-cam.position.y)/v.y;return[cam.position.x+v.x*k,-(cam.position.z+v.z*k)]};
 let alto=false,p=em(H);if(O.nv<2){const q=em(H2);if(D.AMB.some(a=>a[0]=='S'&&!a[1].startsWith('Jardim de')&&q[0]>a[2]&&q[0]<a[4]&&q[1]>a[3]&&q[1]<a[5])){alto=true;p=q}}
-for(let r=0;r<2.5;r+=.2)for(let a=0;a<6.2;a+=.5){const x=p[0]+Math.cos(a)*r,y=p[1]+Math.sin(a)*r;for(const b of alto?[H2]:[H+AL,.05]){const f=livre(x,y,b);if(f!=null){topo(false);O.andar=true;O.p.set(x,f+1.6,-y);O.z=f;O.yaw=0;O.pit=-.05;O.auto=null;tela();return}}}}
-function tela(){const w=O.andar;$('a').style.display=w?'grid':'none';$('bE').style.display=w?'':'none';$('dica').textContent=w?'Arraste para olhar. Use as setas para andar.'+(matchMedia('(pointer:coarse)').matches?'':' Com Shift, corre.'):'Arraste para girar. Role para aproximar.'}
-function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?68:50;cam.updateProjectionMatrix()}onresize=()=>{rs();if(O.topo)topo(true,O.nv)};rs();
+for(let r=0;r<2.5;r+=.2)for(let a=0;a<6.2;a+=.5){const x=p[0]+Math.cos(a)*r,y=p[1]+Math.sin(a)*r;for(const b of alto?[H2]:[H+AL,.05]){const f=livre(x,y,b);if(f!=null){topo(false);O.andar=true;O.pan=false;O.p.set(x,f+1.6,-y);O.z=f;O.yaw=0;O.pit=-.05;O.auto=null;sel.value='';tela();return}}}}
+// ---- visão panorâmica: volta na casa e giro de 360° em cada lugar
+const PAN=[['Volta em torno da casa'],['Frente da casa',11.5,-6,0,0],['Zaguão',11.5,3.2,H,0],['Sala',4.4,2.2,H,.6],['Jardim de inverno',5.85,7.4,H,1.5],['Estar do jardim',3.6,11.2,H,0],['Copa',2.3,14.1,H,-1],['Cozinha',1.7,18.6,H+AL,-1.2],['Varanda',7.9,12.6,H,-1.5],['Jardim e piscina',12.4,12.7,0,-1.5],['Gourmet',11.2,21.6,H,.8],['Ateliê',15.1,21.5,H,-.8],['Quarto de visita',14.4,3.7,H,3.2],['Galeria',4.2,10.2,H2,1],['Computadores',7.2,9.2,H2,-1.5],['Quarto do casal',6.6,15,H2,1.5],['Banheiro da suíte',6.5,18.7,H2,-1.3],['Sacada',9.9,15.3,H2-.08,-1.5],['Jardim suspenso',9.6,2.2,LOW+.12,3.1]];
+PAN.forEach((p,i)=>$('vp').add(new Option(p[0],i)));
+function pan(i){i=(i+PAN.length)%PAN.length;if(O.topo||!T||!U)topo(false);const p=PAN[i],m=O.pan;O.pan=true;O.andar=false;O.pi=i;O.auto=null;O.zf=75;if(!m)O.gira=!matchMedia('(prefers-reduced-motion:reduce)').matches;$('vp').value=i;
+if(i){O.p.set(p[1],p[3]+1.6,-p[2]);O.z=p[3];O.yaw=p[4];O.pit=-.04}else{O.t.set(11.5,1,-9.5);O.r=innerWidth<innerHeight?54:31;O.e=.42;O.a=m?O.a:.3}tela()}
+$('bN').onclick=()=>pan(O.pan?O.pi:0);$('pA').onclick=()=>pan(O.pi-1);$('pD').onclick=()=>pan(O.pi+1);$('vp').onchange=()=>{pan(+$('vp').value);$('vp').blur()};$('bG').onclick=()=>{O.gira=!O.gira;tela()};
+$('bD').onclick=()=>{if(!O.pi)return vai('frente');O.pan=false;O.andar=true;sel.value='';tela()};
+$('bM').onclick=()=>vai('aerea');$('bA').onclick=()=>{if(!O.andar)O.pan?$('bD').onclick():vai('frente')};
+function camPan(dt){if(O.gira)O.pi?O.yaw-=dt*.16:O.a+=dt*.13}
+// ---- modos e textos da tela
+const toq=matchMedia('(pointer:coarse)').matches;if(toq)document.body.classList.add('toque');
+function tela(){const m=O.modo=O.pan?'pan':O.topo?'topo':O.andar?'andar':'maq';document.body.dataset.modo=m;for(const[b,k]of[['bM','maq'],['bA','andar'],['bN','pan'],['bC','topo']])$(b).setAttribute('aria-pressed',k==m);
+if(m!='andar'){BO.visible=PE.so.visible=false;PE.w='';$('bP').style.display='none';if(document.pointerLockElement)document.exitPointerLock();$('ond').textContent=PE.c=m=='pan'?PAN[O.pi][0]:'';J[0]=J[1]=0}
+$('bV').textContent=O.dc?'1ª pessoa':'Ver o boneco';$('bG').textContent=O.gira?'Parar de girar':'Girar sozinho';lente();const t=document.body.classList.contains('toque');
+$('dica').textContent={andar:t?'Círculo da esquerda anda. Arraste na tela para olhar. Toque na porta para abrir.':document.pointerLockElement?'W A S D anda, mouse olha, E abre porta, Shift corre, espaço pula, V troca a câmera, Esc solta o mouse.':(PE.sem?'Arraste para olhar.':'Clique na cena para jogar com o mouse.')+' W A S D ou setas andam, E abre porta, V troca a câmera.',pan:'Arraste para olhar em volta. '+(t?'Use dois dedos':'Role')+' para aproximar.',topo:'Arraste para mover. Toque num cômodo para entrar.',maq:'Arraste para girar. '+(t?'Use dois dedos':'Role')+' para aproximar.'}[m]}
+function lente(){const p=innerWidth<innerHeight,l=document.body.classList.contains('limpo'),f=l?(p?68:50):O.andar?(p?76:62):O.pan&&O.pi?O.zf:p?68:50;if(cam.fov!=f){cam.fov=f;cam.updateProjectionMatrix()}}
+// ---- mouse e toque na cena
+el.onpointerdown=e=>{if(e.pointerType=='touch'&&!document.body.classList.contains('toque')){document.body.classList.add('toque');tela()}if(document.pointerLockElement){if(O.mira)mexe(O.mira);return}pt.set(e.pointerId,[e.clientX,e.clientY]);el.setPointerCapture(e.pointerId);dist=0;mov=pt.size==1?0:99;ini=e.timeStamp};
+el.onpointerup=el.onpointercancel=e=>{if(!pt.delete(e.pointerId))return;dist=0;if(e.type!='pointerup'||mov>8||e.timeStamp-ini>500)return;if(O.topo)return entra(e.clientX,e.clientY);if(!O.andar)return;const t=e.pointerType=='touch',q=portaEm(e.clientX,e.clientY,t);if(q)return mexe(q);if(!t&&el.requestPointerLock)try{const r=el.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch{}};
+const olha=(x,y,k)=>{O.yaw-=x*k;O.pit=Math.max(-1.35,Math.min(1.35,O.pit-y*k))};
+el.onpointermove=e=>{if(document.pointerLockElement){if(O.andar&&Math.abs(e.movementX)<400)olha(e.movementX,e.movementY,.0022);return}const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];mov+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+if(pt.size==2){const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dist)perto(dist/d);dist=d;return}
+if(O.topo){const k=2*O.r*Math.tan(cam.fov*Math.PI/360)/innerHeight;O.t.x=Math.max(-2,Math.min(27,O.t.x-dx*k));O.t.z=Math.max(-28,Math.min(11,O.t.z-dy*k))}
+else if(O.andar)olha(dx,dy,.005);else{if(O.pan&&O.gira&&mov>8){O.gira=false;tela()}if(O.pan&&O.pi)olha(-dx,-dy,.0045*cam.fov/75);else{O.a-=dx*.006;O.e=Math.max(.06,Math.min(1.5,O.e+dy*.005))}}};
+function perto(f){if(O.andar){const a=O.dc;O.dc=f>1?Math.min(5,Math.max(1.6,O.dc*f)):O.dc*f<1.5?0:O.dc*f;if(!a!=!O.dc)tela()}else if(O.pan&&O.pi){O.zf=Math.max(30,Math.min(95,O.zf*f));lente()}else zoom(f)}
+el.onwheel=e=>{e.preventDefault();perto(Math.exp(e.deltaY*.001))};
+document.addEventListener('pointerlockchange',()=>{document.body.classList.toggle('preso',!!document.pointerLockElement);pt.clear();PE.sem=0;if(O.andar)tela()});
+document.addEventListener('pointerlockerror',()=>{PE.sem=1;if(O.andar)tela()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&e.detail)b.blur()});
+const K={};onkeydown=e=>{const k=e.key.toLowerCase(),a=document.activeElement;if(a&&a.tagName=='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;if(a&&a.tagName=='BUTTON'&&(k==' '||k=='enter'))return;if(k.startsWith('arrow')||k==' ')e.preventDefault();K[k]=1;if(e.repeat)return;
+if(O.andar){if(k=='e'||k=='enter')mexe(O.mira);if(k=='v')troca3();if(k==' '&&!O.h)O.vh=2.9}else if(O.pan){if(k=='arrowright')pan(O.pi+1);if(k=='arrowleft')pan(O.pi-1);if(k==' ')$('bG').onclick()}};
+onkeyup=e=>{const k=e.key.toLowerCase();K[k]=0};onblur=()=>{for(const k in K)K[k]=0;J[0]=J[1]=0};
+// direcional de toque
+{const a=$('a'),b=a.firstElementChild;let id=null;const m=e=>{const r=a.getBoundingClientRect(),R_=r.width/2;let x=(e.clientX-r.left-R_)/(R_*.7),y=(e.clientY-r.top-R_)/(R_*.7);const n=Math.max(1,Math.hypot(x,y));x/=n;y/=n;J[0]=Math.abs(x)<.12?0:x;J[1]=Math.abs(y)<.12?0:y;b.style.transform=`translate(${x*R_*.6}px,${y*R_*.6}px)`};
+a.onpointerdown=e=>{e.preventDefault();id=e.pointerId;a.setPointerCapture(id);m(e)};a.onpointermove=e=>{if(e.pointerId==id)m(e)};a.onpointerup=a.onpointercancel=a.onlostpointercapture=()=>{id=null;J[0]=J[1]=0;b.style.transform=''};a.oncontextmenu=e=>e.preventDefault()}
+function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;lente();cam.updateProjectionMatrix()}onresize=()=>{rs();if(O.topo)topo(true,O.nv)};rs();
 const hs=new URLSearchParams(location.hash.slice(1));
 // vistas em escala: nome:[direção, centro horizontal, largura em m, base z, corte]
 const OV={frente:['y+',11.5,31],fundos:['y-',11.5,31],direita:['x-',10,35],esquerda:['x+',10,35],corteA:['x-',11,33,3.9],corteB:['y+',11.5,31,11.2]},ov=OV[hs.get('orto')];let oc;
@@ -362,6 +439,6 @@ for(const b of CH){if(X?(b[0]<cut&&cut<b[3]):(b[1]<cut&&cut<b[4]))X?qd(b[1],b[2]
 for(const[x,y,h,l,esp,rr,ry,zs,top]of ARC){if(h!=X)continue;const u=cut-(h?x:y);if(u<=0||u>=l)continue;const z=zs+ry*Math.sqrt(Math.max(0,1-((u-rr)/rr)**2)),q=h?y:x;qd(q-esp/2,z,q+esp/2,top)}
 for(const[x0,y0,x1,y1,f,fu]of ROOF){if(X?(cut<x0||cut>x1):(cut<y0||cut>y1))continue;const A=X?y0:x0,B=X?y1:x1;for(let a=A;a<B-.05;a+=.1){const m=a+.05;if(fu&&(X?(cut>fu[0]&&cut<fu[2]&&m>fu[1]&&m<fu[3]):(cut>fu[1]&&cut<fu[3]&&m>fu[0]&&m<fu[2])))continue;const z=X?f(cut,m)[0]:f(m,cut)[0];qd(a,z-.09,a+.101,z+.02)}}
 const pc=D.PISC;if(X?(cut>pc[0]&&cut<pc[2]):(cut>pc[1]&&cut<pc[3])){const a=X?pc[1]:pc[0],b=X?pc[3]:pc[2];qd(a-.15,-1.45,a,.1);qd(b,-1.45,b+.15,.1);qd(a,-1.45,b,-1.3)}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color('#2b211a').convertSRGBToLinear(),side:THREE.DoubleSide,toneMapped:false})))}}vai(VI[hs.get('v')]?hs.get('v'):'frente');if(hs.get('n'))topo(true,+hs.get('n'));if(hs.get('t')=='0')$('bT').click();if(hs.get('s')=='0')$('bS').click();if(hs.get('limpo'))$('t').style.display=$('b').style.display=$('n').style.display='none';
-let ant=0;(function q(t=0){const dt=Math.min(.1,(t-ant)/1000);ant=t;portas(dt);if(O.topo)letras();if(O.andar){quadroAnda(dt);cam.position.copy(O.p);cam.rotation.set(O.pit,O.yaw,0,'YXZ')}else{const c=Math.cos(O.e);cam.position.set(O.t.x+O.r*c*Math.sin(O.a),O.t.y+O.r*Math.sin(O.e),O.t.z+O.r*c*Math.cos(O.a));cam.lookAt(O.t)}R.render(S,oc||cam);requestAnimationFrame(q)})();
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));S.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color('#2b211a').convertSRGBToLinear(),side:THREE.DoubleSide,toneMapped:false})))}}vai(VI[hs.get('v')]?hs.get('v'):'frente');if(hs.get('n'))topo(true,+hs.get('n'));if(hs.get('pan'))pan(+hs.get('pan'));if(hs.get('t')=='0')$('bT').click();if(hs.get('s')=='0')$('bS').click();if(hs.get('limpo')){document.body.classList.add('limpo');lente()};
+let ant=0;(function q(t=0){const dt=Math.min(.1,(t-ant)/1000);ant=t;portas(dt);if(O.topo)letras();if(O.pan)camPan(dt);if(O.andar){quadroAnda(dt);camAnda(dt)}else if(O.pan&&O.pi){cam.position.copy(O.p);cam.rotation.set(O.pit,O.yaw,0,'YXZ')}else{const c=Math.cos(O.e);cam.position.set(O.t.x+O.r*c*Math.sin(O.a),O.t.y+O.r*Math.sin(O.e),O.t.z+O.r*c*Math.cos(O.a));cam.lookAt(O.t)}R.render(S,oc||cam);requestAnimationFrame(q)})();
 </script><script>if(location.hash.includes('limpo'))document.getElementById('a').style.visibility='hidden'</script></body></html>

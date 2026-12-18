@@ -955,17 +955,44 @@
   });
 
   // =====================================================================
-  // 2) ALTERAÇÃO DE PRENOME (art. 56) – seções I a IV
+  // 2) ALTERAÇÃO DE PRENOME E/OU GÊNERO – seções I a IV
+  // Só o prenome, sem motivo: art. 56 da LRP e art. 515-D do CNN. Pessoa transgênero (prenome, gênero ou ambos): arts. 516 a 523 do CNN
+  // e modelo do anexo do Prov. CNJ 73/2018 (mantido: art. 518, § 2º, e art. 556, XXIV, só revogou os arts. 2º a 9º).
   // =====================================================================
+  const CNN = 'do Código Nacional de Normas da Corregedoria Nacional de Justiça – Foro Extrajudicial (Provimento CNJ nº 149/2023)';
+  const AVISO_PRE = {
+    vazio: 'Só para maiores de 18 anos, e o pedido é sempre pessoal (sem representante ou procurador). Escolha abaixo o que vai ser alterado.',
+    art56: 'Alteração imotivada de prenome (art. 56 da Lei nº 6.015/1973 e art. 515-D do Provimento CNJ nº 149/2023). Só para maiores de 18 anos e pessoalmente. Pela via extrajudicial só pode ser feita <b>uma vez</b>, e não pode se a pessoa já alterou o prenome como transgênero (art. 515-D, § 2º). <b>Não é sigilosa</b>: o prenome anterior sai nas certidões (art. 515-F).',
+    trans: 'Pessoa transgênero (arts. 516 a 523 do Provimento CNJ nº 149/2023 e modelo do anexo do Provimento CNJ nº 73/2018). Só para maiores de 18 anos, sem laudo médico, cirurgia ou autorização judicial (art. 518, § 1º). Não altera os sobrenomes (art. 516, § 2º). A alteração é <b>sigilosa</b> (art. 519).',
+  };
+  function lerPre() {
+    const m = document.querySelector('input[name="preOque"]:checked');
+    const oque = m ? m.value : '';
+    return {
+      oque, comNome: oque === 'nome' || oque === 'ambos', comGenero: oque === 'genero' || oque === 'ambos',
+      trans: oque === 'genero' || oque === 'ambos' || (oque === 'nome' && $('#preTrans').checked),
+    };
+  }
   const pre = criarAba({
     nome: 'prenome', raiz: $('#abaPrenome'), id: 'pre',
     montar(raiz) {
       raiz.insertAdjacentHTML('beforeend', `
-        <p class="aviso">Só para maiores de 18 anos, e o pedido é sempre pessoal (sem representante ou procurador). A alteração imotivada de prenome pela via extrajudicial só pode ser feita uma vez (art. 56, § 1º, da Lei nº 6.015/1973).</p>
+        <p class="aviso" id="preRegra">${AVISO_PRE.vazio}</p>
         <p class="aviso" id="preAvisoNova" hidden>Minuta nova: o requerente mudou, então o livro, a folha, o termo e o texto foram zerados.</p>
         <p class="erros" id="preMenor" hidden></p>`);
+      raiz.insertAdjacentHTML('beforeend', `
+        <fieldset><legend>O que vai ser alterado</legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="preOque" value="nome"> Só o prenome</label>
+            <label class="opcao"><input type="radio" name="preOque" value="genero"> Só o gênero</label>
+            <label class="opcao"><input type="radio" name="preOque" value="ambos"> Prenome e gênero</label>
+          </div>
+          <div id="preTransBox" hidden>
+            <label class="opcao"><input type="checkbox" id="preTrans"> É pessoa transgênero (o pedido sai pelos arts. 516 a 523, com sigilo, e não pelo art. 56)</label>
+          </div>
+        </fieldset>`);
       const destino = blocoDestino(raiz, 'preD');
-      raiz.insertAdjacentHTML('beforeend', '<fieldset><legend>Requerente</legend><div id="preReq"></div></fieldset>');
+      raiz.insertAdjacentHTML('beforeend', '<fieldset><legend>Requerente</legend><div id="preReq"></div><label>E-mail (opcional) <input id="preEmail" inputmode="email"></label></fieldset>');
       const req = blocoPessoa($('#preReq'), 'preR', {});
       raiz.insertAdjacentHTML('beforeend', `
         <fieldset><legend>Registro de nascimento</legend>
@@ -976,7 +1003,14 @@
             <span></span>
           </div>
         </fieldset>
-        <fieldset><legend>Novo prenome</legend>
+        <fieldset id="preGenBox" hidden><legend>Gênero</legend>
+          <div class="grade g2">
+            <label>Gênero que consta no registro <select id="preGenAtual"><option value="" selected>Selecione</option><option>Masculino</option><option>Feminino</option></select></label>
+            <label>Gênero após a alteração <select id="preGenNovo"><option value="" selected>Selecione</option><option>Masculino</option><option>Feminino</option></select></label>
+          </div>
+          <p class="dica">No campo "Sexo (só para a concordância do texto)" do requerente, escolha como a pessoa quer ser tratada no documento.</p>
+        </fieldset>
+        <fieldset id="preNomeBox" hidden><legend>Novo prenome</legend>
           <div class="grade g2">
             <label>Prenome atual <input id="prePrenAtual" placeholder="ex.: MARIA APARECIDA"></label>
             <label>Prenome pretendido <input id="prePrenNovo"></label>
@@ -998,6 +1032,18 @@
         </fieldset>`);
       const texto = blocoTexto(raiz, 'preTexto', 'II – Requerimento: texto que vai sair no documento (pode editar)');
       const fech = blocoFechamento(raiz, 'preF');
+      function situacao() {
+        const o = lerPre();
+        $('#preTransBox').hidden = o.oque !== 'nome';
+        $('#preNomeBox').hidden = !o.comNome;
+        $('#preGenBox').hidden = !o.comGenero;
+        $('#preRegra').innerHTML = AVISO_PRE[!o.oque ? 'vazio' : o.trans ? 'trans' : 'art56'];
+      }
+      raiz.querySelectorAll('[name="preOque"], #preTrans').forEach((e) => e.addEventListener('change', situacao));
+      $('#preGenAtual').addEventListener('change', () => {
+        const a = $('#preGenAtual').value;
+        if (a) $('#preGenNovo').value = a === 'Masculino' ? 'Feminino' : 'Masculino';
+      });
       let nomeEditado = false;
       function sugerir() {
         if (nomeEditado) return;
@@ -1014,33 +1060,52 @@
       req.el('nascimento').addEventListener('change', () => {
         const i = idade(req.el('nascimento').value);
         const m = $('#preMenor');
-        if (i !== null && i < 18) { m.textContent = `O requerente tem ${i} anos. A alteração de prenome pelo art. 56 só pode ser pedida depois de atingida a maioridade civil.`; m.hidden = false; } else m.hidden = true;
+        if (i !== null && i < 18) { m.textContent = `O requerente tem ${i} anos. A alteração de prenome ou de gênero no cartório só pode ser pedida depois dos 18 anos completos.`; m.hidden = false; } else m.hidden = true;
       });
       [['#preIcn', '#preIcnN'], ['#preRgUf', '#preRgUfN'], ['#prePass', '#prePassN']].forEach(([s, n]) => {
         const sync = () => { $(n).disabled = $(s).value !== 'sim'; if ($(n).disabled) $(n).value = ''; };
         $(s).addEventListener('change', sync); sync();
       });
-      return { destino, req, fech, texto, campoChave: req.el('nome'), resetNome: () => { nomeEditado = false; } };
+      return { destino, req, fech, texto, campoChave: req.el('nome'), situacao, resetNome: () => { nomeEditado = false; } };
     },
     textoAuto(ctx) {
       const r = ctx.req.ler(), g = (m, f) => gx(r.sexo, m, f);
-      return `Com fulcro no disposto pelo artigo 56 da Lei nº 6.015/1973, ${g('o', 'a')} requerente acima ${g('indicado', 'indicada')}, ${g('registrado', 'registrada')} conforme o Livro A-${limpo($('#preLivro').value) || '__'}, fls. ${limpo($('#preFolha').value) || '__'}, termo nº ${limpo($('#preTermo').value) || '__'}, vem, respeitosamente, requerer a V. Sa. a instauração de procedimento para alteração de prenome, substituindo o prenome ${up(limpo($('#prePrenAtual').value)) || '[PRENOME ATUAL]'} por ${up(limpo($('#prePrenNovo').value)) || '[PRENOME NOVO]'}, de modo que passe a ser ${g('identificado', 'identificada')} como: ${up(limpo($('#preNomeNovo').value)) || '[NOME NOVO]'}.`;
+      const o = lerPre();
+      if (!o.oque) return '';
+      const val = (id, falta) => up(limpo($(id).value)) || falta;
+      const registro = `${g('registrado', 'registrada')} conforme o Livro A-${limpo($('#preLivro').value) || '__'}, fls. ${limpo($('#preFolha').value) || '__'}, termo nº ${limpo($('#preTermo').value) || '__'}`;
+      const troca = `substituindo o prenome ${val('#prePrenAtual', '[PRENOME ATUAL]')} por ${val('#prePrenNovo', '[PRENOME NOVO]')}`;
+      const final = `de modo que passe a ser ${g('identificado', 'identificada')} como: ${val('#preNomeNovo', '[NOME NOVO]')}`;
+      if (!o.trans) return `Com fulcro no disposto pelo artigo 56 da Lei nº 6.015/1973 e pelo artigo 515-D ${CNN}, ${g('o', 'a')} requerente acima ${g('indicado', 'indicada')}, ${registro}, vem, respeitosamente, requerer a V. Sa. a instauração de procedimento para alteração de prenome, ${troca}, ${final}.`;
+      const genero = `de ${val('#preGenAtual', '[GENERO ATUAL]')} para ${val('#preGenNovo', '[GENERO NOVO]')}`;
+      const pedido = o.oque === 'nome' ? `do prenome, ${troca}, ${final}`
+        : o.oque === 'genero' ? `do gênero, ${genero}, mantido o nome atual`
+          : `do prenome, ${troca}, ${final}, e do gênero, ${genero}`;
+      return `Com fulcro no disposto pelos artigos 516 a 523 ${CNN} e no Provimento CNJ nº 73/2018, ${g('o', 'a')} requerente acima ${g('indicado', 'indicada')}, ${registro}, visto que o gênero que consta em seu registro de nascimento não coincide com sua identidade autopercebida e vivida, vem, respeitosamente, requerer a V. Sa. a averbação da alteração ${pedido}.`;
     },
-    camposZerar: () => [$('#preLivro'), $('#preFolha'), $('#preTermo')],
+    camposZerar: () => [$('#preLivro'), $('#preFolha'), $('#preTermo'), $('#preGenAtual'), $('#preGenNovo')],
     limparExtra(ctx) {
-      ctx.destino.limpar(); ctx.req.limpar(); ctx.fech.reiniciarData(); ctx.resetNome();
+      ctx.destino.limpar(); ctx.req.limpar(); ctx.fech.reiniciarData(); ctx.resetNome(); ctx.situacao();
       $('#preMenor').hidden = true;
       ['#preIcnN', '#preRgUfN', '#prePassN'].forEach((s) => { $(s).disabled = true; });
     },
     gerar(ctx, erros) {
+      const o = lerPre();
+      if (!o.oque) erros.push('O que vai ser alterado: só o prenome, só o gênero ou os dois');
       const dest = ctx.destino.texto();
       if (!dest) { erros.push('Cartório de destino'); ctx.destino.el.classList.add('invalido'); }
       ctx.req.validar(erros, 'Requerente', ['nome', 'sexo', 'nacionalidade', 'estadoCivil', 'profissao', 'rg', 'cpf', 'nascimento', 'naturalidade', 'logradouro', 'numero']);
       const r = ctx.req.ler();
       if (!r.pai && !r.mae) { erros.push('Requerente: filiação (pai e/ou mãe)'); ctx.req.el('mae').classList.add('invalido'); }
       const i = idade(r.nascimento);
-      if (i !== null && i < 18) erros.push(`Requerente com ${i} anos: a alteração de prenome (art. 56) só é possível para maiores de 18 anos`);
-      [['#preLivro', 'Livro nº'], ['#preFolha', 'Folha'], ['#preTermo', 'Termo nº'], ['#prePrenAtual', 'Prenome atual'], ['#prePrenNovo', 'Prenome pretendido'], ['#preNomeNovo', 'Nome completo que passará a usar']].forEach(([s, rt]) => {
+      if (i !== null && i < 18) erros.push(`Requerente com ${i} anos: a alteração de prenome ou de gênero só é possível para maiores de 18 anos`);
+      const obrig = [['#preLivro', 'Livro nº'], ['#preFolha', 'Folha'], ['#preTermo', 'Termo nº']]
+        .concat(o.comNome ? [['#prePrenAtual', 'Prenome atual'], ['#prePrenNovo', 'Prenome pretendido'], ['#preNomeNovo', 'Nome completo que passará a usar']] : [])
+        .concat(o.comGenero ? [['#preGenAtual', 'Gênero que consta no registro'], ['#preGenNovo', 'Gênero após a alteração']] : []);
+      if (o.comGenero && $('#preGenAtual').value && $('#preGenAtual').value === $('#preGenNovo').value) {
+        erros.push('O gênero após a alteração está igual ao que consta no registro'); $('#preGenNovo').classList.add('invalido');
+      }
+      obrig.forEach(([s, rt]) => {
         if (!limpo($(s).value)) { erros.push(rt); $(s).classList.add('invalido'); }
       });
       [['#preIcn', '#preIcnN', 'Nº da ICN'], ['#preRgUf', '#preRgUfN', 'Nº e UF do RG de outro estado'], ['#prePass', '#prePassN', 'Nº do passaporte']].forEach(([s, n, rt]) => {
@@ -1058,25 +1123,40 @@
         $('#prePass').value === 'sim' ? `possui passaporte nº ${limpo($('#prePassN').value)}` : 'não possui passaporte',
       ];
       const titEl = limpo($('#preTitulo').value);
+      const email = limpo($('#preEmail').value);
+      const declDocs = `${docs.join('; ')}${titEl ? `; e seu título de eleitor é o de nº ${titEl}` : ''}`;
+      const declaracoes = o.trans ? [
+        'a alteração ora requerida é de sua livre vontade, para adequação à sua identidade autopercebida, e que responde civil e criminalmente pela veracidade desta declaração',
+        'não é parte em ação judicial em trâmite sobre identidade de gênero ou que tenha por objeto a alteração pretendida ou, se houve, que já foi arquivada, conforme certidão anexa',
+        declDocs,
+        'está ciente de que a alteração não abrange os sobrenomes e de que não será admitida outra alteração de sexo e prenome por este procedimento diretamente no registro civil, resguardadas a via administrativa perante o juiz corregedor permanente e a via judicial',
+        'está ciente de que a alteração tem natureza sigilosa e não constará das certidões, salvo a seu pedido ou por determinação judicial',
+        'está ciente de que deverá promover a alteração nos demais registros que lhe digam respeito, direta ou indiretamente, e nos respectivos documentos de identificação',
+      ] : [
+        'a alteração ora requerida está de acordo com seu nome atual e que responde civil e criminalmente pela veracidade desta afirmação. Declara, ainda, que não é parte em ação judicial em trâmite sobre alteração de prenome ou, em caso de ação judicial com o referido escopo, que a mesma já foi devidamente arquivada, conforme certidão anexa',
+        declDocs,
+        'está ciente de que não será admitida outra alteração de prenome por este procedimento diretamente perante Oficial de Registro Civil das Pessoas Naturais, resguardada a via judicial',
+        'está ciente de que deverá promover a alteração nos demais registros que lhe digam respeito, direta ou indiretamente, e nos respectivos documentos de identificação',
+      ];
       const blocos = [
         enderecamento(dest),
         titulo('I – REQUERENTE:'),
-        { p: [`${r.nome}, ${qualificacao(r)}.`], ind: RECUO },
+        { p: [`${r.nome}, ${qualificacao(r)}${email ? `, endereço eletrônico ${email}` : ''}.`], ind: RECUO },
         titulo('II – REQUERIMENTO:'),
         ...paragrafosDe(texto),
         titulo('III – DECLARAÇÕES SOB AS PENAS DA LEI:'),
         { p: [`${g('O', 'A')} requerente declara que:`], ind: RECUO, depois: 2 },
-        { p: ['a) a alteração ora requerida está de acordo com seu nome atual e que responde civil e criminalmente pela veracidade desta afirmação. Declara, ainda, que não é parte em ação judicial em trâmite sobre alteração de prenome ou, em caso de ação judicial com o referido escopo, que a mesma já foi devidamente arquivada, conforme certidão anexa;'], esqBloco: 40, depois: 2 },
-        { p: [`b) ${docs.join('; ')}${titEl ? `; e seu título de eleitor é o de nº ${titEl}` : ''};`], esqBloco: 40, depois: 2 },
-        { p: ['c) está ciente de que não será admitida outra alteração de prenome por este procedimento diretamente perante Oficial de Registro Civil das Pessoas Naturais, resguardada a via judicial;'], esqBloco: 40, depois: 2 },
-        { p: ['d) está ciente de que deverá promover a alteração nos demais registros que lhe digam respeito, direta ou indiretamente, e nos respectivos documentos de identificação.'], esqBloco: 40 },
+        ...declaracoes.map((t, k) => ({ p: [`${'abcdef'[k]}) ${t}${k === declaracoes.length - 1 ? '.' : ';'}`], esqBloco: 40, ...(k === declaracoes.length - 1 ? {} : { depois: 2 }) })),
         titulo('IV – FUNDAMENTO JURÍDICO:'),
-        { p: ['O presente requerimento está fundamentado no artigo 56 da Lei nº 6.015/1973.'], ind: RECUO },
+        { p: [o.trans ? `O presente requerimento está fundamentado no princípio da dignidade da pessoa humana, no artigo 58 da Lei nº 6.015/1973, interpretado pelo Supremo Tribunal Federal no julgamento da ADI nº 4.275, no Provimento CNJ nº 73/2018 e nos artigos 516 a 523 ${CNN}.` : `O presente requerimento está fundamentado no artigo 56 da Lei nº 6.015/1973 e no artigo 515-D ${CNN}.`], ind: RECUO },
         { p: ['Por ser verdade, firmo o presente termo.'], ind: RECUO, antes: 4 },
       ];
+      // Pessoa transgênero: o modelo do Prov. 73 é mais longo; letra um pouco menor para caber em uma página.
+      if (o.trans) blocos.forEach((b) => { b.tam = b.tam || 9.8; b.lh = b.lh || 1.08; });
       return {
-        titulo: 'Requerimento de alteração de prenome', arquivo: nomeArquivo('alteracao-prenome', r.nome), chave: r.nome,
-        nomes: [r.nome, r.pai, r.mae, up(limpo($('#prePrenAtual').value)), up(limpo($('#prePrenNovo').value)), up(limpo($('#preNomeNovo').value))],
+        titulo: `Requerimento de alteração de ${{ nome: 'prenome', genero: 'gênero', ambos: 'prenome e gênero' }[o.oque]}`,
+        arquivo: nomeArquivo({ nome: 'alteracao-prenome', genero: 'alteracao-genero', ambos: 'alteracao-prenome-genero' }[o.oque], r.nome), chave: r.nome,
+        nomes: [r.nome, r.pai, r.mae].concat(o.comNome ? ['#prePrenAtual', '#prePrenNovo', '#preNomeNovo'].map((x) => up(limpo($(x).value))) : []),
         blocos: blocos.concat(fechamentoBlocos(f, [assinaturaCentro(r.nome)], { docsOriginais: $('#preDocsOrig').checked })),
       };
     },
